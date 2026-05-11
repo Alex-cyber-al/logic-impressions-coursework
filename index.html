@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Логічні вирази | Візуалізатор</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.26.0/cytoscape.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="top-panel">
+            <h1>Візуалізатор Логічних Виразів</h1>
+            <div class="input-group">
+                <input type="text" id="expressionInput" placeholder="Введіть вираз (напр. A & (B | !C))">
+                <button id="btnParse" class="btn primary">Побудувати</button>
+                <button id="btnClear" class="btn secondary">Очистити</button>
+            </div>
+            <div class="keyboard">
+                <button class="key">∧</button>
+                <button class="key">∨</button>
+                <button class="key">¬</button>
+                <button class="key">⊕</button>
+                <button class="key">→</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="left-panel">
+                <h2>Таблиця істинності</h2>
+                <table id="truthTable">
+                    <thead>
+                        <tr>
+                            <th>A</th><th>B</th><th>C</th><th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </aside>
+
+            <main class="canvas-area">
+                <h2>Логічна схема (AST)</h2>
+                <div id="cy"></div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
